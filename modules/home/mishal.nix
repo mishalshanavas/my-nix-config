@@ -5,7 +5,7 @@
   home-manager.useGlobalPkgs = true;
   home-manager.useUserPackages = true;
 
-  home-manager.users.mishal = { pkgs, ... }: {
+  home-manager.users.mishal = { pkgs, config, ... }: {
     home.stateVersion = "25.11";
 
     programs.git = {
@@ -18,6 +18,7 @@
 
     programs.zsh = {
       enable = true;
+      dotDir = "${config.xdg.configHome}/zsh";
       autosuggestion.enable = true;
       syntaxHighlighting.enable = true;
       oh-my-zsh = {
@@ -30,9 +31,9 @@
         la = "ls -la";
         ".." = "cd ..";
         "..." = "cd ../..";
-        nixrebuild = "sudo nixos-rebuild switch --flake /etc/nixos#nixos";
-        nixtest = "sudo nixos-rebuild test --flake /etc/nixos#nixos";
-        nixupgrade = "sudo nixos-rebuild switch --flake /etc/nixos#nixos --upgrade";
+        nixrebuild = "sudo nixos-rebuild switch --fallback --flake /etc/nixos#nixos";
+        nixtest = "sudo nixos-rebuild test --fallback --flake /etc/nixos#nixos";
+        nixupgrade = "sudo nixos-rebuild switch --fallback --flake /etc/nixos#nixos --upgrade";
       };
     };
 

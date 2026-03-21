@@ -91,11 +91,12 @@
   nix.buildMachines = [
     {
       hostName = "100.73.170.69";
+      protocol = "ssh-ng";
       sshUser = "website";
       sshKey = "/etc/nixos/builder-key";
       system = "x86_64-linux";
       maxJobs = 8;
-      speedFactor = 4;
+      speedFactor = 20;
       supportedFeatures = [ "nixos-test" "benchmark" "big-parallel" "kvm" ];
       mandatoryFeatures = [ ];
     }

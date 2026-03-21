@@ -2,9 +2,14 @@
 { ... }:
 
 {
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
-  nix.settings.auto-optimise-store = true;
-  nix.settings.builders-use-substitutes = true;
+  nix.settings = {
+    experimental-features = [ "nix-command" "flakes" ];
+    auto-optimise-store = true;
+    builders-use-substitutes = true;
+    fallback = true;
+    max-jobs = 1;
+    cores = 2;
+  };
 
   nix.gc = {
     automatic = true;
