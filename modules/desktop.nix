@@ -1,13 +1,10 @@
-# GNOME Desktop Environment
 { pkgs, ... }:
 
 {
-  # ── Desktop Environment ───────────────────────────────────
   services.desktopManager.gnome.enable = true;
   services.displayManager.gdm.enable = true;
   services.power-profiles-daemon.enable = false; # conflicts with auto-cpufreq
 
-  # Strip GNOME bloat — keep only shell, settings, and essentials
   environment.gnome.excludePackages = with pkgs; [
     epiphany          # web browser
     geary             # email client
@@ -37,13 +34,11 @@
     seahorse          # password/key manager
   ];
 
-  # GNOME manages its own portal — only gnome portal needed
   xdg.portal = {
     enable = true;
     extraPortals = [ pkgs.xdg-desktop-portal-gnome ];
   };
 
-  # ── Hardware / Power (tuned for Celeron N4020) ───────────
   services.auto-cpufreq = {
     enable = true;
     settings = {
@@ -60,15 +55,11 @@
     };
   };
 
-  # Enable CUPS to print documents.
   services.printing.enable = true;
   services.printing.browsed.enable = false; # CVE hardening
 
-  # Flatpak support
-  # Note: Flatpaks are not managed by NixOS and can lead to a non-declarative system state.
   services.flatpak.enable = true;
 
-  # Fonts
   fonts.packages = with pkgs; [
     noto-fonts
     noto-fonts-color-emoji

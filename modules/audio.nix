@@ -1,8 +1,6 @@
-# PipeWire audio configuration
 { ... }:
 
 {
-  # Disable PulseAudio in favour of PipeWire
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
 

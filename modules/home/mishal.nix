@@ -1,4 +1,3 @@
-# Home Manager configuration for mishal
 { pkgs, antigravity-nix, ... }:
 
 {
@@ -88,7 +87,6 @@
       curl
       remmina
 
-      # Wayland utilities (GNOME-compatible)
       wl-clipboard
       brightnessctl
       udiskie
