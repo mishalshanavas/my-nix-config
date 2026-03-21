@@ -10,5 +10,8 @@
     description = "mishal";
     extraGroups = [ "networkmanager" "wheel" ];
     shell = pkgs.zsh;
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID7gMvStoIRL0LRXIzC3oRJNSzXQPj8dnMA0LKOwgUc3 mishal@nixos"
+    ];
   };
 }
