@@ -8,7 +8,6 @@
     builders-use-substitutes = true;
     substituters = lib.mkForce [
       "https://cache.nixos.org/"
-      "https://niri.cachix.org"
     ];
     fallback = true;
     max-jobs = 1;

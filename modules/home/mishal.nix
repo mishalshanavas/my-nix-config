@@ -19,12 +19,26 @@
       enable = true;
       dotDir = "${config.xdg.configHome}/zsh";
       autosuggestion.enable = true;
-      syntaxHighlighting.enable = true;
+      syntaxHighlighting.enable = false;
       oh-my-zsh = {
         enable = true;
-        theme = "minimal";
-        plugins = [ "git" "sudo" ];
+        theme = "fishy";
+        plugins = [
+          "git"
+          "sudo"
+          "z"
+          "colored-man-pages"
+          "extract"
+          "command-not-found"
+        ];
       };
+      plugins = [
+        {
+          name = "fast-syntax-highlighting";
+          src = pkgs.zsh-fast-syntax-highlighting;
+          file = "share/zsh/site-functions/fast-syntax-highlighting.plugin.zsh";
+        }
+      ];
       shellAliases = {
         ll = "ls -l";
         la = "ls -la";
@@ -33,6 +47,8 @@
         nixrebuild = "sudo nixos-rebuild switch --fallback --flake /etc/nixos#nixos";
         nixtest = "sudo nixos-rebuild test --fallback --flake /etc/nixos#nixos";
         nixupgrade = "sudo nixos-rebuild switch --fallback --flake /etc/nixos#nixos --upgrade";
+        kittytheme = "kitty +kitten themes";
+        kittythemelive = "kitty +kitten themes --reload-in=all";
       };
     };
 
@@ -47,7 +63,59 @@
       '';
     };
 
+    programs.fzf = {
+      enable = true;
+      enableZshIntegration = true;
+    };
+
     programs.vscode.enable = true;
+
+    programs.kitty = {
+      enable = true;
+      font = {
+        name = "Iosevka Term";
+        size = 10.0;
+      };
+      settings = {
+        hide_window_decorations = "yes";
+        linux_display_server = "wayland";
+        window_padding_width = 0;
+        placement_strategy = "center";
+        confirm_os_window_close = 0;
+
+        cursor_shape = "beam";
+        cursor_blink_interval = "0.0";
+        cursor_beam_thickness = 1.1;
+        cursor_stop_blinking_after = 0;
+
+        enable_audio_bell = "no";
+        visual_bell_duration = "0.0";
+        bell_on_tab = "no";
+        window_alert_on_bell = "no";
+
+        scrollback_lines = 10000;
+        wheel_scroll_multiplier = 4.0;
+        touch_scroll_multiplier = 4.0;
+        tab_bar_style = "hidden";
+        tab_bar_min_tabs = 2;
+
+        remember_window_size = "no";
+        initial_window_width = "92c";
+        initial_window_height = "21c";
+        resize_in_steps = "yes";
+        window_border_width = 0;
+
+        shell_integration = "enabled";
+        copy_on_select = "clipboard";
+        strip_trailing_spaces = "smart";
+        allow_remote_control = "yes";
+        adjust_line_height = "100%";
+        adjust_column_width = "100%";
+
+        background_opacity = "1.0";
+        background_blur = 0;
+      };
+    };
 
     xdg.enable = true;
 
@@ -96,6 +164,7 @@
       imagemagick
       libnotify
       kitty
+      iosevka
       nautilus
     ];
   };
