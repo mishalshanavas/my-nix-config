@@ -10,8 +10,9 @@
       "https://cache.nixos.org/"
     ];
     fallback = true;
-    max-jobs = 1;
+    max-jobs = "auto";
     cores = 2;
+    warn-dirty = false;
   };
 
   nix.gc = {

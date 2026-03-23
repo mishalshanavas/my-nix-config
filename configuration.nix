@@ -1,5 +1,9 @@
 { pkgs, antigravity-nix, ... }:
 
+let
+  # Toggle remote builder usage. Default is remote-first.
+  useRemoteBuilder = true;
+in
 {
   imports = [
     ./hardware-configuration.nix
@@ -10,6 +14,14 @@
     ./modules/users.nix
     ./modules/home/mishal.nix
   ];
+
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+  programs.nix-ld.enable = true;
+  boot.initrd.systemd.enable = true;
+  security.sudo.wheelNeedsPassword = true;
+  boot.loader.systemd-boot.consoleMode = "max";
+  services.locate.enable = true;
+  documentation.man.enable = true;
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.systemd-boot.configurationLimit = 6;
@@ -55,6 +67,7 @@
     "vm.vfs_cache_pressure" = 50;
     "vm.dirty_ratio" = 10;
     "vm.dirty_background_ratio" = 5;
+    "kernel.unprivileged_userns_clone" = 0;
   };
 
   system.stateVersion = "23.11";
@@ -62,24 +75,24 @@
   nixpkgs.overlays = [
     antigravity-nix.overlays.default
   ];
-
   programs.ssh.knownHosts."100.73.170.69".publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINBS7uPu/oW2PLyrtC6bUmVMN/0qr5ntRIA9BV7bii3m";
 
   system.autoUpgrade.enable = true;
   system.autoUpgrade.allowReboot = false;
 
-  nix.distributedBuilds = true;
-  nix.buildMachines = [
+  nix.distributedBuilds = useRemoteBuilder;
+  nix.buildMachines = if useRemoteBuilder then [
     {
       hostName = "100.73.170.69";
       protocol = "ssh-ng";
       sshUser = "website";
       sshKey = "/etc/nixos/builder-key";
       system = "x86_64-linux";
-      maxJobs = 8;
-      speedFactor = 20;
-      supportedFeatures = [ "nixos-test" "benchmark" "big-parallel" "kvm" ];
+      # 32 vCPUs but only ~15 GiB RAM: keep parallelism moderate to avoid OOM.
+      maxJobs = 12;
+      speedFactor = 40;
+      supportedFeatures = [ "nixos-test" "benchmark" "big-parallel" ];
       mandatoryFeatures = [ ];
     }
-  ];
+  ] else [ ];
 }

@@ -39,18 +39,37 @@
           file = "share/zsh/site-functions/fast-syntax-highlighting.plugin.zsh";
         }
       ];
+      initContent = ''
+        _nixos_rebuild_auto() {
+          local mode="$1"
+          shift
+          local builder_host="100.73.170.69"
+          local builder_user="website"
+          local builder_key="/etc/nixos/builder-key"
+
+          if ssh -i "$builder_key" -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=accept-new "$builder_user@$builder_host" true >/dev/null 2>&1; then
+            sudo nixos-rebuild "$mode" --fallback --flake /etc/nixos#nixos "$@"
+          else
+            echo "Remote builder unavailable; falling back to local build."
+            sudo nixos-rebuild "$mode" --fallback --flake /etc/nixos#nixos --option builders "" "$@"
+          fi
+        }
+
+        nixrebuild() { _nixos_rebuild_auto switch; }
+        nixtest() { _nixos_rebuild_auto test; }
+        nixupgrade() { _nixos_rebuild_auto switch --upgrade; }
+      '';
       shellAliases = {
         ll = "ls -l";
         la = "ls -la";
         ".." = "cd ..";
         "..." = "cd ../..";
-        nixrebuild = "sudo nixos-rebuild switch --fallback --flake /etc/nixos#nixos";
-        nixtest = "sudo nixos-rebuild test --fallback --flake /etc/nixos#nixos";
-        nixupgrade = "sudo nixos-rebuild switch --fallback --flake /etc/nixos#nixos --upgrade";
         kittytheme = "kitty +kitten themes";
         kittythemelive = "kitty +kitten themes --reload-in=all";
       };
     };
+
+    programs.direnv.enable = true;
 
     programs.neovim = {
       enable = true;
@@ -132,6 +151,8 @@
 
     fonts.fontconfig.enable = true;
 
+    programs.command-not-found.enable = false;
+
     home.packages = with pkgs; [
       antigravity-nix.packages.x86_64-linux.default
       brave
@@ -154,6 +175,7 @@
       wget
       curl
       remmina
+      nix-index
 
       wl-clipboard
       brightnessctl

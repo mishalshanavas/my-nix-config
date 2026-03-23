@@ -9,6 +9,7 @@
   networking.firewall.enable = true;
   networking.firewall.allowedTCPPorts = [ 22 ];
   networking.firewall.checkReversePath = "loose";
+  networking.firewall.allowPing = false;
   # networking.firewall.allowedUDPPorts = [ ];
 
   services.tailscale.enable = true;
